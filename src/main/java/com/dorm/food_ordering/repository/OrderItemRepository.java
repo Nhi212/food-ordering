@@ -1,0 +1,8 @@
+package com.dorm.food_ordering.repository;
+
+import com.dorm.food_ordering.entity.OrderItem;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
+
+}

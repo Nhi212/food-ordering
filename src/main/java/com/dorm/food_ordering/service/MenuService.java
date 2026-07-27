@@ -119,4 +119,16 @@ public class MenuService {
                 .shopId(shop.getId())
                 .build();
     }
+    public void deleteMenu(Long menuId) {
+
+        User owner = getCurrentUser();
+
+        Shop shop = shopRepository.findByOwner(owner)
+                .orElseThrow(() -> new RuntimeException("Shop not found"));
+
+        Menu menu = menuRepository.findByIdAndShop(menuId, shop)
+                .orElseThrow(() -> new RuntimeException("Menu not found"));
+
+        menuRepository.delete(menu);
+    }
 }

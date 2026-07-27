@@ -79,6 +79,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/menu/**")
                         .hasRole("SHOP_OWNER")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/orders/**")
+                        .hasRole("STUDENT")
 
                         .anyRequest().authenticated()
                 )

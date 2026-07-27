@@ -36,4 +36,11 @@ public class MenuController {
 
         return menuService.updateMenu(id, request);
     }
+    @DeleteMapping("/{id}")
+    public String deleteMenu(@PathVariable Long id) {
+
+        menuService.deleteMenu(id);
+
+        return "Menu deleted successfully";
+    }
 }
